@@ -16,4 +16,4 @@ CREATE TABLE IF NOT EXISTS vfs_files (
 CREATE INDEX IF NOT EXISTS idx_vfs_files_tenant_path
     ON vfs_files (tenant_id, path);
 CREATE INDEX IF NOT EXISTS idx_vfs_files_tenant_prefix
-    ON vfs_files (tenant_id, text_pattern_ops);
+    ON vfs_files (tenant_id, path text_pattern_ops);
