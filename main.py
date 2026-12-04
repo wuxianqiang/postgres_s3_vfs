@@ -5,7 +5,7 @@ from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 
 from deepagents import FilesystemMiddleware
-from postgres_s3_backend import PostgresS3Backend
+from deepagents.middleware.unsupported_content import UnsupportedContentMiddleware\n\nfrom postgres_s3_backend import PostgresS3Backend
 
 load_dotenv()
 
@@ -19,7 +19,7 @@ def main() -> None:
             temperature=0,
         ),
         tools=[],
-        middleware=[filesystem],
+        middleware=[filesystem, UnsupportedContentMiddleware()],
         system_prompt=(
             "You are a helpful assistant. Use the filesystem tools when asked "
             "to create, read, update, list, search, or delete workspace files. "
