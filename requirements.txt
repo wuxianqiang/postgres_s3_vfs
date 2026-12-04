@@ -1,4 +1,4 @@
-deepagents>=0.3.0
+deepagents>=0.7.44
 langchain>=1.0.0
 langchain-openai>=1.0.0
 psycopg[binary]>=3.2
